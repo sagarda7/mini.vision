@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0a1f44;
+  --color-navy: #0b2a5b;
+  --color-brand: #1557b0;
+  --color-brand-light: #e8f0fb;
+  --color-saffron: #f2a516;
+  --color-saffron-dark: #d48a00;
+  --color-paper: #f7f8fb;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-paper);
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-saffron);
+  color: var(--color-ink);
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand;
+  &::before {
+    content: "";
+    @apply h-0.5 w-6 bg-saffron;
+  }
+}
+@utility h2 {
+  @apply font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:text-5xl;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-saffron text-ink shadow-lg shadow-saffron/25 hover:bg-saffron-dark focus-visible:outline-saffron;
+}
+@utility btn-dark {
+  @apply btn bg-ink text-white hover:bg-navy focus-visible:outline-ink;
+}
+@utility btn-ghost {
+  @apply btn border border-white/30 text-white hover:bg-white/10 focus-visible:outline-white;
+}
+@utility field {
+  @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-slate-700;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-rise { animation: none; }
+}
