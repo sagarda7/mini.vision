@@ -1,8 +1,9 @@
 import { Target } from "lucide-react";
-import { visionIntro, visions } from "@/content/site";
+import type { Content } from "@/content";
 import { Icon } from "./Icon";
 
-export function Vision() {
+export function Vision({ t }: { t: Content }) {
+  const { visionIntro, visions } = t;
   return (
     <section id="vision" className="py-20 lg:py-28">
       <div className="container-x">
@@ -27,7 +28,7 @@ export function Vision() {
               <h3 className="relative font-display text-xl font-bold text-ink">{v.title}</h3>
               <p className="relative mt-3 flex-1 leading-relaxed text-slate-600">{v.text}</p>
               <p className="relative mt-6 flex items-center gap-2 border-t border-slate-100 pt-4 text-sm font-semibold text-ink">
-                <Target className="h-4 w-4 text-saffron-dark" /> {v.target}
+                <Target className="h-4 w-4 text-accent-dark" /> {v.target}
               </p>
             </article>
           ))}

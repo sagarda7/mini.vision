@@ -29,7 +29,7 @@ export async function sendMail(opts: {
   replyTo?: string;
 }) {
   await getTransporter().sendMail({
-    from: `"Minim Khanal Website" <${process.env.SMTP_USER}>`,
+    from: `"Mini Madhav Khanal" <${process.env.SMTP_USER}>`,
     ...opts,
   });
 }

@@ -1,5 +1,6 @@
 import "server-only";
 import { fallbackActivities, type Activity } from "@/content/activities";
+import type { Lang } from "@/content";
 
 type GraphPost = {
   id: string;
@@ -17,12 +18,12 @@ export type ActivitiesResult = { source: "facebook" | "fallback"; items: Activit
  * needs a Facebook Page ID and a long-lived Page access token in the environment.
  * Results are cached and refreshed every 30 minutes.
  */
-export async function getActivities(limit = 6): Promise<ActivitiesResult> {
+export async function getActivities(lang: Lang, limit = 6): Promise<ActivitiesResult> {
   const pageId = process.env.FACEBOOK_PAGE_ID;
   const token = process.env.FACEBOOK_ACCESS_TOKEN;
 
   if (!pageId || !token) {
-    return { source: "fallback", items: fallbackActivities.slice(0, limit) };
+    return { source: "fallback", items: fallbackActivities(lang).slice(0, limit) };
   }
 
   try {
@@ -50,6 +51,6 @@ export async function getActivities(limit = 6): Promise<ActivitiesResult> {
     return { source: "facebook", items };
   } catch (err) {
     console.error("[facebook] falling back to local activities:", err);
-    return { source: "fallback", items: fallbackActivities.slice(0, limit) };
+    return { source: "fallback", items: fallbackActivities(lang).slice(0, limit) };
   }
 }

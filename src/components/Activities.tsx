@@ -1,24 +1,24 @@
 import { ArrowUpRight, CalendarDays } from "lucide-react";
 import { getActivities } from "@/lib/facebook";
-import { profile } from "@/content/site";
+import type { Content } from "@/content";
 import { FacebookIcon } from "./Icon";
 
-const fmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
-
-export async function Activities() {
-  const { items } = await getActivities(6);
+export async function Activities({ t }: { t: Content }) {
+  const { profile, activities: c } = t;
+  const { items } = await getActivities(t.lang === "ne" ? "ne" : "en", 6);
+  const fmt = new Intl.DateTimeFormat(c.dateLocale, { day: "numeric", month: "short", year: "numeric" });
 
   return (
     <section id="activities" className="py-20 lg:py-28">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="eyebrow">On the Ground</p>
-            <h2 className="h2 mt-4">Latest activities</h2>
-            <p className="mt-4 text-lg text-slate-600">Town halls, field visits and community work across Chitwan.</p>
+            <p className="eyebrow">{c.eyebrow}</p>
+            <h2 className="h2 mt-4">{c.title}</h2>
+            <p className="mt-4 text-lg text-slate-600">{c.text}</p>
           </div>
           <a href={profile.facebook} target="_blank" rel="noopener noreferrer" className="btn bg-[#1877f2] text-white hover:bg-[#166fe0]">
-            <FacebookIcon className="h-4 w-4" /> Follow on Facebook
+            <FacebookIcon className="h-4 w-4" /> {c.follow}
           </a>
         </div>
 
@@ -45,7 +45,7 @@ export async function Activities() {
                 </p>
                 <p className="mt-3 line-clamp-5 flex-1 leading-relaxed text-slate-700">{a.message}</p>
                 <p className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand">
-                  View on Facebook <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  {c.view} <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </p>
               </div>
             </a>

@@ -1,4 +1,4 @@
-# Minim Khanal — Campaign Portfolio
+# Mini Madhav Khanal — Campaign Portfolio
 
 Next.js 16 · React 19 · Tailwind CSS 4
 
@@ -9,9 +9,14 @@ npm install
 npm run dev                  # http://localhost:3000
 ```
 
+## Languages
+- English: `/` · Nepali (नेपाली): `/ne` — toggle in the header and footer.
+- Forms send the visitor's language; error messages and the supporter welcome email follow it.
+
 ## Edit content
-- **All text** (vision, plans, bio, stats, issue categories): `src/content/site.ts`
-- **Fallback Facebook activities**: `src/content/activities.ts`
+- **English text** (vision, plans, bio, stats, issue categories): `src/content/en.ts`
+- **Nepali text**: `src/content/ne.ts` — must keep the same fields as `en.ts` (TypeScript will flag anything missing)
+- **Fallback Facebook activities** (both languages): `src/content/activities.ts`
 - **Photo**: `public/images/minim.jpg`
 
 ## Forms → email (minim.khanal@gmail.com)
